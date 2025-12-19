@@ -4,20 +4,35 @@
     {
         static void Main(string[] args)
         {
-            int[] liste = { 5, 2, 4, 6, 1, 3 };
-            Tri_par_insertion(liste); 
-            for (int i = 0; i < liste.Length; i++)
+            int[] liste1 = { 5, 2, 4, 6, 1, 3 };
+            int[] liste2 = (int[]) liste1.Clone();
+            // perormance d'insertion 
+            DateTime startInsertion= DateTime.Now ;
+            Tri_par_insertion(liste1);
+            DateTime endInsertion= DateTime.Now ;
+            Console.WriteLine("insertion sort result: ");
+            for (int i=0; i<liste1.Length; i++)
             {
-                Console.Write(liste[i]+" ");
+                Console.Write(liste1[i]+" ");
             }
             Console.WriteLine();
-            Tri_par_selection(liste);
-            for(int i = 0;i < liste.Length;i++)
+            TimeSpan insertionTime= endInsertion-startInsertion;
+            Console.WriteLine("Insertion sort time: "+insertionTime.TotalMilliseconds +"ms") ;
+
+            Console.WriteLine();
+            // selection sort performance
+            DateTime startSelection = DateTime.Now ;
+            Tri_par_selection(liste2);
+            DateTime endSelection = DateTime.Now ;
+            Console.WriteLine("selection sort result: ");
+            for (int i=0; i<liste2.Length; i++)
             {
-                Console.Write(liste[i] + " ");
+                Console.Write(liste2[i]+" ");
             }
-
-
+            Console.WriteLine(); 
+           TimeSpan selectionTime= endSelection-startSelection;
+            Console.WriteLine("SELEction sort time: " + selectionTime.TotalMilliseconds + "ms");
+            Console.ReadKey();
         }
         static void Tri_par_insertion (int[] liste)
         {
@@ -41,7 +56,7 @@
             {
                 int i_mini = i;
                 int mini = liste[i];
-                for (int j = 0; j < liste.Length; j++)
+                for (int j =i+1; j < liste.Length; j++)
                 {
                     if (liste[j] < mini)
                     {
